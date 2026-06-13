@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataFlow Solutions | Power BI & Excel Automation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+            background:#0f172a;
+            color:white;
+            line-height:1.6;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+        }
+
+        header{
+            position:fixed;
+            width:100%;
+            top:0;
+            z-index:1000;
+            background:rgba(15,23,42,0.95);
+            backdrop-filter:blur(10px);
+            border-bottom:1px solid rgba(255,255,255,0.08);
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 0;
+        }
+
+        .logo{
+            font-size:24px;
+            font-weight:700;
+            color:#38bdf8;
+        }
+
+        .nav-links{
+            display:flex;
+            gap:30px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+            transition:0.3s;
+            font-weight:500;
+        }
+
+        .nav-links a:hover{
+            color:#38bdf8;
+        }
+
+        .hero{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            background:
+            linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.95)),
+            url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070');
+            background-size:cover;
+            background-position:center;
+            text-align:center;
+            margin-top:80px;
+        }
+
+        .hero-content{
+            width:100%;
+        }
+
+        .hero h1{
+            font-size:60px;
+            margin-bottom:20px;
+            font-weight:700;
+        }
+
+        .hero p{
+            max-width:800px;
+            margin:auto;
+            font-size:20px;
+            color:#cbd5e1;
+            margin-bottom:40px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:15px 35px;
+            background:#38bdf8;
+            color:#0f172a;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#0ea5e9;
+            transform:translateY(-2px);
+        }
+
+        section{
+            padding:100px 0;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:60px;
+        }
+
+        .section-title h2{
+            font-size:42px;
+            margin-bottom:10px;
+        }
+
+        .section-title p{
+            color:#94a3b8;
+        }
+
+        .services-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            background:#1e293b;
+            padding:35px;
+            border-radius:20px;
+            transition:0.3s;
+            border:1px solid rgba(255,255,255,0.05);
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            border-color:#38bdf8;
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:#38bdf8;
+        }
+
+        .about{
+            background:#111827;
+        }
+
+        .about-content{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:50px;
+            align-items:center;
+        }
+
+        .about-content img{
+            width:100%;
+            border-radius:20px;
+        }
+
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+            gap:20px;
+            margin-top:50px;
+        }
+
+        .stat-box{
+            background:#1e293b;
+            padding:30px;
+            border-radius:15px;
+            text-align:center;
+        }
+
+        .stat-box h3{
+            color:#38bdf8;
+            font-size:38px;
+        }
+
+        .industries{
+            background:#111827;
+        }
+
+        .industry-list{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:20px;
+        }
+
+        .industry-item{
+            padding:15px 25px;
+            background:#1e293b;
+            border-radius:12px;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .contact-form{
+            max-width:700px;
+            margin:auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea{
+            width:100%;
+            padding:15px;
+            margin-bottom:20px;
+            border:none;
+            border-radius:10px;
+            background:#1e293b;
+            color:white;
+        }
+
+        .contact-form textarea{
+            min-height:150px;
+            resize:vertical;
+        }
+
+        .rodo-section{
+            background:#111827;
+        }
+
+        .rodo-box{
+            background:#1e293b;
+            padding:40px;
+            border-radius:20px;
+            max-width:900px;
+            margin:auto;
+        }
+
+        .rodo-box h3{
+            color:#38bdf8;
+            font-size:18px;
+            margin-bottom:20px;
+            margin-top:30px;
+        }
+
+        .rodo-box h3:first-child{
+            margin-top:0;
+        }
+
+        .rodo-box p{
+            color:#cbd5e1;
+            margin-bottom:15px;
+        }
+
+        .rodo-box ul{
+            color:#cbd5e1;
+            margin-left:30px;
+            margin-bottom:20px;
+        }
+
+        .rodo-box li{
+            margin-bottom:8px;
+        }
+
+        .rodo-box a{
+            color:#38bdf8;
+            text-decoration:none;
+        }
+
+        .rodo-box a:hover{
+            text-decoration:underline;
+        }
+
+        .rodo-footer{
+            text-align:center;
+            color:#94a3b8;
+            margin-top:40px;
+            font-size:12px;
+        }
+
+        footer{
+            background:#020617;
+            padding:50px 0;
+            text-align:center;
+            color:#94a3b8;
+            border-top:1px solid rgba(255,255,255,0.08);
+        }
+
+        footer a{
+            color:#38bdf8;
+            text-decoration:none;
+        }
+
+        @media(max-width:900px){
+
+            .hero h1{
+                font-size:42px;
+            }
+
+            .about-content{
+                grid-template-columns:1fr;
+            }
+
+            .nav-links{
+                display:none;
+            }
+
+            .rodo-box{
+                padding:20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">DataFlow Solutions</div>
+
+            <div class="nav-links">
+                <a href="#about">O nas</a>
+                <a href="#services">Usługi</a>
+                <a href="#industries">Branże</a>
+                <a href="#contact">Kontakt</a>
+                <a href="#rodo">RODO</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <h1>Automatyzacja raportów i analiza danych</h1>
+
+        <p>
+            Tworzymy nowoczesne dashboardy Power BI, automatyzujemy procesy w Excelu
+            oraz pomagamy firmom podejmować lepsze decyzje biznesowe dzięki analizie danych.
+        </p>
+
+        <a href="#contact" class="btn">Skontaktuj się</a>
+
+    </div>
+</section>
+
+<section id="about" class="about">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>O naszej firmie</h2>
+            <p>Nowoczesne rozwiązania dla małych i średnich przedsiębiorstw</p>
+        </div>
+
+        <div class="about-content">
+
+            <div>
+                <h3 style="font-size:32px; margin-bottom:20px;">
+                    Automatyzujemy czasochłonne procesy raportowe
+                </h3>
+
+                <p style="color:#cbd5e1;">
+                    Wiele firm nadal tworzy raporty ręcznie, co generuje błędy
+                    oraz pochłania ogromne ilości czasu. Naszym celem jest
+                    usprawnienie tych procesów poprzez automatyzację danych,
+                    dashboardy Power BI oraz inteligentne raportowanie.
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat-box">
+                        <h3>70%</h3>
+                        <p>oszczędności czasu</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>24/7</h3>
+                        <p>dostęp do raportów</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <p>automatyzacji danych</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div>
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="services">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Nasze usługi</h2>
+            <p>Kompleksowe wsparcie w analizie danych i raportowaniu</p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="card">
+                <h3>Dashboardy Power BI</h3>
+                <p>
+                    Tworzenie nowoczesnych i interaktywnych dashboardów
+                    wspierających podejmowanie decyzji biznesowych.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Automatyzacja Excel</h3>
+                <p>
+                    Makra VBA, automatyczne raporty, integracja danych
+                    oraz usprawnienie codziennych procesów.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Power Query</h3>
+                <p>
+                    Łączenie danych z różnych źródeł oraz pełna automatyzacja
+                    pobierania i przetwarzania informacji.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Analiza danych</h3>
+                <p>
+                    Analizy sprzedaży, finansów, logistyki i procesów operacyjnych
+                    dla małych i średnich firm.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="industries" class="industries">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Branże</h2>
+            <p>Wspieramy firmy z wielu sektorów</p>
+        </div>
+
+        <div class="industry-list">
+
+            <div class="industry-item">Handel</div>
+            <div class="industry-item">Transport</div>
+            <div class="industry-item">Produkcja</div>
+            <div class="industry-item">E-commerce</div>
+            <div class="industry-item">Usługi</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Kontakt</h2>
+            <p>Skontaktuj się i zautomatyzuj swój biznes</p>
+        </div>
+
+        <form class="contact-form">
+
+            <input type="text" placeholder="Imię i nazwisko" required>
+
+            <input type="email" placeholder="Adres e-mail" required>
+
+            <textarea placeholder="Wiadomość"></textarea>
+
+            <button class="btn" type="submit">Wyślij wiadomość</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section id="rodo" class="rodo-section">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Polityka RODO i Cookies</h2>
+            <p>Informacje o przetwarzaniu Twoich danych osobowych</p>
+        </div>
+
+        <div class="rodo-box">
+
+            <h3>1. Administrator danych osobowych</h3>
+            <p>
+                Administratorem Twoich danych osobowych jest <strong>DataFlow Solutions sp. z o.o.</strong>, 
+                ul. Przykładowa 123, 00-001 Warszawa, e-mail: <a href="mailto:privacy@dataflowsolutions.pl">privacy@dataflowsolutions.pl</a>
+            </p>
+
+            <h3>2. Cel przetwarzania danych</h3>
+            <p>Twoje dane osobowe przetwarzamy w celu:</p>
+            <ul>
+                <li>Obsługi zapytań poprzez formularz kontaktowy</li>
+                <li>Wysyłania odpowiedzi na Twoją wiadomość</li>
+                <li>Analizy ruchu strony i poprawy jej działania (cookies analityczne)</li>
+                <li>Personalizacji doświadczenia użytkownika</li>
+                <li>Spełniania obowiązków prawnych</li>
+            </ul>
+
+            <h3>3. Podstawa prawna przetwarzania</h3>
+            <p>Przetwarzanie Twoich danych odbywa się na podstawie:</p>
+            <ul>
+                <li><strong>Art. 6 ust. 1 lit. a RODO</strong> – Twoja dobrowolna zgoda (dla cookies niezbędnych i analitycznych)</li>
+                <li><strong>Art. 6 ust. 1 lit. f RODO</strong> – Nasz uzasadniony interes (dla poprawy bezpieczeństwa strony)</li>
+            </ul>
+
+            <h3>4. Czas przechowywania danych</h3>
+            <p>
+                Dane z formularza kontaktowego przechowywane są przez okres <strong>2 lat</strong> od momentu ostatniego kontaktu. 
+                Cookies przechowywane są przez okres <strong>12 miesięcy</strong> (do czasu wycofania zgody).
+            </p>
+
+            <h3>5. Twoje prawa</h3>
+            <p>W związku z przetwarzaniem Twoich danych masz prawo do:</p>
+            <ul>
+                <li><strong>Dostępu</strong> do swoich danych osobowych</li>
+                <li><strong>Sprostowania</strong> nieprawidłowych danych</li>
+                <li><strong>Usunięcia danych</strong> (prawo do bycia zapomnianym)</li>
+                <li><strong>Ograniczenia przetwarzania</strong> danych</li>
+                <li><strong>Przenoszenia danych</strong> (data portability)</li>
+                <li><strong>Wycofania zgody</strong> w każdej chwili</li>
+                <li><strong>Sprzeciwu</strong> wobec przetwarzania danych</li>
+            </ul>
+            <p>
+                Aby skorzystać z tych praw, skontaktuj się z nami na: 
+                <a href="mailto:privacy@dataflowsolutions.pl">privacy@dataflowsolutions.pl</a>
+            </p>
+
+            <h3>6. Pliki cookies</h3>
+            <p>Wykorzystujemy następujące typy cookies:</p>
+            <ul>
+                <li><strong>Niezbędne (Essential)</strong> – wymagane do funkcjonowania strony</li>
+                <li><strong>Analityczne (Analytics)</strong> – zbierają dane o tym, jak korzystasz ze strony (Google Analytics)</li>
+                <li><strong>Preferencyjne (Preferences)</strong> – zapamiętują Twoje ustawienia i preferencje</li>
+            </ul>
+
+            <h3>7. Odbiorcy danych</h3>
+            <p>Twoje dane mogą być przekazane:</p>
+            <ul>
+                <li>Naszym podwykonawcom (hosting, e-mail marketing)</li>
+                <li>Organom publicznym – na mocy obowiązku prawnego</li>
+            </ul>
+
+            <h3>8. Bezpieczeństwo danych</h3>
+            <p>
+                Stosujemy odpowiednie środki techniczne i organizacyjne w celu ochrony Twoich danych przed nieuprawnionym dostępem, 
+                zmianą, ujawnieniem lub zniszczeniem. Wszystkie dane przesyłane są za pośrednictwem bezpiecznego połączenia HTTPS.
+            </p>
+
+            <h3>9. Prawo do wniesienia skargi</h3>
+            <p>
+                Jeśli uważasz, że Twoje dane są przetwarzane niezgodnie z RODO, masz prawo wnieść skargę do: <br><br>
+                <strong>Prezesa Urzędu Ochrony Danych Osobowych (PUODO)</strong><br>
+                ul. Stawki 2, 00-193 Warszawa<br>
+                <a href="https://www.uodo.gov.pl" target="_blank">www.uodo.gov.pl</a>
+            </p>
+
+            <h3>10. Kontakt w sprawie RODO</h3>
+            <p>
+                W przypadku pytań lub wątpliwości dotyczących przetwarzania Twoich danych osobowych, 
+                prosimy o kontakt: <br><br>
+                <strong>E-mail:</strong> <a href="mailto:privacy@dataflowsolutions.pl">privacy@dataflowsolutions.pl</a><br>
+                <strong>Telefon:</strong> +48 (12) 345-67-89
+            </p>
+
+            <div class="rodo-footer">
+                Data aktualizacji: 2026-01-01 | Ta klauzula jest zgodna z RODO (Rozporządzenie UE 2016/679)
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="container">
+
+        <p>
+            © 2026 DataFlow Solutions | Power BI & Excel Automation
+        </p>
+
+        <p style="margin-top:10px;">
+            <a href="#rodo">Polityka prywatności</a> | 
+            <a href="#rodo">Cookies</a> | 
+            <a href="#rodo">RODO</a>
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
